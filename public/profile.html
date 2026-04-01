@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Profile</h2>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const token = params.get('token');
+
+  fetch('/profile?token=' + token)
+    .then(res => res.text())
+    .then(data => document.body.innerHTML += "<p>" + data + "</p>");
+</script>
+
+</body>
+</html>
